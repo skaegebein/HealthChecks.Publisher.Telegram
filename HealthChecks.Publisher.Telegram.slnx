@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HealthChecks.Publisher.Telegram/HealthChecks.Publisher.Telegram.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/HealthChecks.Publisher.Telegram.Tests/HealthChecks.Publisher.Telegram.Tests.csproj" />
+  </Folder>
+</Solution>
