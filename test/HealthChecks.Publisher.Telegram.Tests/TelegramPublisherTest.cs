@@ -107,14 +107,14 @@ public class TelegramPublisherTest
     private void SetupHttpResponseSuccess()
     {
         var responseJson = "{\"ok\":true}";
-        var repsonseMessage = new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+        var responseMessage = new HttpResponseMessage(System.Net.HttpStatusCode.OK)
         {
             Content = new StringContent(responseJson, System.Text.Encoding.UTF8, System.Net.Mime.MediaTypeNames.Application.Json),
         };
 
         _httpMessageHandler.Protected()
             .Setup<Task<HttpResponseMessage>>("SendAsync", ItExpr.IsAny<HttpRequestMessage>(), ItExpr.IsAny<CancellationToken>())
-            .ReturnsAsync(repsonseMessage);
+            .ReturnsAsync(responseMessage);
     }
 
     private void SetupHttpResponseError()
