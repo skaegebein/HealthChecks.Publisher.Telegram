@@ -67,7 +67,7 @@ public class TelegramPublisherTest
         await publisher.PublishAsync(report, CancellationToken.None);
 
         // Assert
-        VerifyHttpRequestSent($"\"chat_id\":{_telegramOptions.ChatId}", $"\"text\":\"Health alert: Unhealthy\"");
+        VerifyHttpRequestSent($"\"chat_id\":{_telegramOptions.ChatId}", "\"text\":\"Health alert: Unhealthy\"");
     }
 
     [Fact]
