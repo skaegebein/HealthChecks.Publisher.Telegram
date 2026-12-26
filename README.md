@@ -15,9 +15,9 @@ builder.Services.AddHealthChecks()
     .AddTelegramPublisher(t =>
     {
         // your bot token
-        t.BotToken = "3141592654:88888000000000088888111113333355555";
+        t.BotToken = "your:token";
         // your chat id
-        t.ChatId = -2718281828;
+        t.ChatId = 42;
     });
 ```
 
@@ -30,10 +30,10 @@ builder.Services.AddHealthChecks()
   "Telegram": {
     "BaseUrl": "https://api.telegram.org",
     // your bot token
-    "BotToken": "3141592654:88888000000000088888111113333355555",
+    "BotToken": "your:token",
     // your chat id
-    "ChatId": -2718281828
-  }
+    "ChatId": 42,
+  },
 }
 ```
 
@@ -52,9 +52,9 @@ builder.Services.AddHealthChecks()
     {
         t.BaseUrl = "https://api.telegram.org";
         // your bot token
-        t.BotToken = "3141592654:88888000000000088888111113333355555";
+        t.BotToken = "your:token";
         // your chat id
-        t.ChatId = -2718281828;
+        t.ChatId = 42;
     });
 ```
 
@@ -67,9 +67,9 @@ builder.Services.AddHealthChecks()
     {
         t.BaseUrl = "https://api.telegram.org";
         // your bot token
-        t.BotToken = "3141592654:88888000000000088888111113333355555";
+        t.BotToken = "your:token";
         // your chat id
-        t.ChatId = -2718281828;
+        t.ChatId = 42;
     }, p =>
     {
         // publish only on status change
@@ -110,9 +110,9 @@ public class Program
             {
                 t.BaseUrl = "https://api.telegram.org";
                 // your bot token
-                t.BotToken = "3141592654:88888000000000088888111113333355555";
+                t.BotToken = "your:token";
                 // your chat id
-                t.ChatId = -2718281828;
+                t.ChatId = 42;
             }, p =>
             {
                 // publish only on status change

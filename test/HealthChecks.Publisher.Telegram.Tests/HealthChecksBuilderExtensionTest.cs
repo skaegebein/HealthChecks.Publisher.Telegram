@@ -8,12 +8,12 @@ namespace HealthChecks.Publisher.Telegram.Tests;
 public class HealthChecksBuilderExtensionsTest
 {
     [Theory]
-    [InlineData("", "3141592654:88888000000000088888111113333355555", -2718281828, false)] // Invalid BaseUrl (empty)
-    [InlineData("http://api.telegram.org", "3141592654:88888000000000088888111113333355555", -2718281828, false)] // Invalid BaseUrl (not HTTPS)
-    [InlineData("https://", "3141592654:88888000000000088888111113333355555", -2718281828, false)] // Invalid BaseUrl (not well-formed URI)
-    [InlineData("https://api.telegram.org", "", -2718281828, false)] // Invalid BotToken (empty)
-    [InlineData("https://api.telegram.org", "3141592654:88888000000000088888111113333355555", 0, false)] // Invalid ChatId (zero)
-    [InlineData("https://api.telegram.org", "3141592654:88888000000000088888111113333355555", -2718281828, true)] // Valid
+    [InlineData("", "your:token", 42, false)] // Invalid BaseUrl (empty)
+    [InlineData("http://api.telegram.org", "your:token", 42, false)] // Invalid BaseUrl (not HTTPS)
+    [InlineData("https://", "your:token", 42, false)] // Invalid BaseUrl (not well-formed URI)
+    [InlineData("https://api.telegram.org", "", 42, false)] // Invalid BotToken (empty)
+    [InlineData("https://api.telegram.org", "your:token", 0, false)] // Invalid ChatId (zero)
+    [InlineData("https://api.telegram.org", "your:token", 42, true)] // Valid
     public void AddTelegramPublisher_TelegramOptionsValidation_ValidatesCorrectly(string baseUrl, string botToken, long chatId, bool isValid)
     {
         // Arrange
@@ -56,8 +56,8 @@ public class HealthChecksBuilderExtensionsTest
         healthChecksBuilder.AddTelegramPublisher(t =>
         {
             t.BaseUrl = "https://api.telegram.org";
-            t.BotToken = "3141592654:88888000000000088888111113333355555";
-            t.ChatId = -2718281828;
+            t.BotToken = "your:token";
+            t.ChatId = 42;
         }, p =>
         {
             p.Predicate = (HealthReport current, HealthReport? previous) => previous is null || current.Status != previous.Status;
@@ -100,8 +100,8 @@ public class HealthChecksBuilderExtensionsTest
         var telegramOptions = serviceProvider.GetRequiredService<IOptions<TelegramOptions>>().Value;
 
         Assert.Equal("https://api.telegram.org", telegramOptions.BaseUrl);
-        Assert.Equal("3141592654:88888000000000088888111113333355555", telegramOptions.BotToken);
-        Assert.Equal(-2718281828, telegramOptions.ChatId);
+        Assert.Equal("your:token", telegramOptions.BotToken);
+        Assert.Equal(42, telegramOptions.ChatId);
     }
 
     [Fact]
@@ -157,8 +157,8 @@ public class HealthChecksBuilderExtensionsTest
         healthChecksBuilder.AddTelegramPublisher(t =>
         {
             t.BaseUrl = "https://api.telegram.org";
-            t.BotToken = "3141592654:88888000000000088888111113333355555";
-            t.ChatId = -2718281828;
+            t.BotToken = "your:token";
+            t.ChatId = 42;
         });
 
         // Assert
@@ -166,8 +166,8 @@ public class HealthChecksBuilderExtensionsTest
         var telegramOptions = serviceProvider.GetRequiredService<IOptions<TelegramOptions>>().Value;
 
         Assert.Equal("https://api.telegram.org", telegramOptions.BaseUrl);
-        Assert.Equal("3141592654:88888000000000088888111113333355555", telegramOptions.BotToken);
-        Assert.Equal(-2718281828, telegramOptions.ChatId);
+        Assert.Equal("your:token", telegramOptions.BotToken);
+        Assert.Equal(42, telegramOptions.ChatId);
     }
 
     [Fact]
@@ -184,8 +184,8 @@ public class HealthChecksBuilderExtensionsTest
         healthChecksBuilder.AddTelegramPublisher(t =>
         {
             t.BaseUrl = "https://api.telegram.org";
-            t.BotToken = "3141592654:88888000000000088888111113333355555";
-            t.ChatId = -2718281828;
+            t.BotToken = "your:token";
+            t.ChatId = 42;
         }, p =>
         {
             p.Predicate = predicate;
