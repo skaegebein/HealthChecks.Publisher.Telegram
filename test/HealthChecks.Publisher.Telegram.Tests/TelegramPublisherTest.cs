@@ -106,11 +106,7 @@ public class TelegramPublisherTest
 
     private void SetupHttpResponseSuccess()
     {
-        var responseObject = new
-        {
-            ok = true
-        };
-        var responseJson = System.Text.Json.JsonSerializer.Serialize(responseObject);
+        var responseJson = "{\"ok\":true}";
         var repsonseMessage = new HttpResponseMessage(System.Net.HttpStatusCode.OK)
         {
             Content = new StringContent(responseJson, System.Text.Encoding.UTF8, System.Net.Mime.MediaTypeNames.Application.Json),
